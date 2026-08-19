@@ -1,7 +1,7 @@
 import { ConvexClient } from 'convex/browser';
-import { PUBLIC_CONVEX_URL } from '$env/static/public';
+import { env } from '$env/dynamic/public';
 
-const inner = new ConvexClient(PUBLIC_CONVEX_URL);
+const inner = new ConvexClient(env.PUBLIC_CONVEX_URL ?? '');
 
 function wrapClient(client: ConvexClient) {
 	const handler = {
