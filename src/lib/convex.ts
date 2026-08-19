@@ -3,7 +3,7 @@ import { env } from '$env/dynamic/public';
 
 // Validate the URL is a real Convex deployment before connecting.
 // An empty string or the placeholder will skip client creation gracefully.
-const url = env.PUBLIC_CONVEX_URL ?? '';
+const url = (env.PUBLIC_CONVEX_URL ?? '').replace(/\/+$/, '');
 const isValid = url.startsWith('https://') && url.includes('.convex.cloud');
 
 let inner: ConvexClient | null = null;
