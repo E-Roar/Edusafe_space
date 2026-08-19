@@ -1,0 +1,377 @@
+Loading svelte-check in workspace: /home/glitcher/Desktop/Schoolia/platform/pwa
+Getting Svelte diagnostics...
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/lib/convex.ts:11:25
+Error: Property 'subscribe' does not exist on type 'ConvexClient'. 
+				return (query: any, args?: any) => {
+					const sub = client.subscribe(query, args ?? {});
+					return {
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/lib/components/admin/AgentConfigForm.svelte:109:25
+Error: Type 'Function' is not assignable to type 'MouseEventHandler<HTMLButtonElement>'.
+  Type 'Function' provides no match for the signature '(event: MouseEvent & { currentTarget: EventTarget & HTMLButtonElement; }): any'. (ts)
+	<div class="flex justify-end">
+		<button type="button" onclick={onSave}
+			class="px-6 py-2 text-sm font-medium transition-colors" style="background: #1a6b7a; color: #fff;"
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/convex/auth.ts:31:14
+Error: 'register' implicitly has type 'any' because it does not have a type annotation and is referenced directly or indirectly in its own initializer. 
+
+export const register = action({
+  args: {
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/convex/auth.ts:43:3
+Error: 'handler' implicitly has return type 'any' because it does not have a return type annotation and is referenced directly or indirectly in one of its return expressions. 
+  },
+  handler: async (ctx, args) => {
+    const existing = await ctx.runQuery(internal.queries.users.getByEmail, { email: args.email });
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/convex/auth.ts:54:11
+Error: 'userId' implicitly has type 'any' because it does not have a type annotation and is referenced directly or indirectly in its own initializer. 
+    const verificationToken = genToken();
+    const userId = await ctx.runMutation(internal.mutations.auth.createUser, {
+      email: args.email,
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/convex/auth.ts:90:14
+Error: 'login' implicitly has type 'any' because it does not have a type annotation and is referenced directly or indirectly in its own initializer. 
+
+export const login = action({
+  args: {
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/convex/auth.ts:95:3
+Error: 'handler' implicitly has return type 'any' because it does not have a return type annotation and is referenced directly or indirectly in one of its return expressions. 
+  },
+  handler: async (ctx, args) => {
+    const user = await ctx.runQuery(internal.queries.users.getByEmail, { email: args.email });
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/convex/auth.ts:96:11
+Error: 'user' implicitly has type 'any' because it does not have a type annotation and is referenced directly or indirectly in its own initializer. 
+  handler: async (ctx, args) => {
+    const user = await ctx.runQuery(internal.queries.users.getByEmail, { email: args.email });
+    if (!user || !user.password_hash || !user.salt) {
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/convex/auth.ts:204:29
+Error: Parameter 'u' implicitly has an 'any' type. 
+    const users = await ctx.runQuery(internal.queries.users.list);
+    const user = users.find(u => u.reset_token === args.token);
+    if (!user) throw new Error('Invalid reset token');
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/convex/generateCourse.ts:45:14
+Error: 'generateOutline' implicitly has type 'any' because it does not have a type annotation and is referenced directly or indirectly in its own initializer. 
+
+export const generateOutline = action({
+	args: {
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/convex/generateCourse.ts:50:2
+Error: 'handler' implicitly has return type 'any' because it does not have a return type annotation and is referenced directly or indirectly in one of its return expressions. 
+	},
+	handler: async (ctx, args) => {
+		const apiKey = process.env.OPENROUTER_API_KEY;
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/convex/generateCourse.ts:100:10
+Error: 'moduleId' implicitly has type 'any' because it does not have a type annotation and is referenced directly or indirectly in its own initializer. 
+			const mod = parsed.modules[i];
+			const moduleId = await ctx.runMutation(api.mutations.modules.create, {
+				course_id: args.course_id,
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/convex/generateCourse.ts:111:11
+Error: 'lessonId' implicitly has type 'any' because it does not have a type annotation and is referenced directly or indirectly in its own initializer. 
+				const lesson = mod.lessons[j];
+				const lessonId = await ctx.runMutation(api.mutations.lessons.create, {
+					module_id: moduleId,
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/convex/mutations/events.ts:51:39
+Error: Object literal may only specify known properties, and 'updated_at' does not exist in type 'PatchValue<{ _id: Id<"events">; _creationTime: number; course_id?: Id<"courses"> | undefined; meeting_url?: string | undefined; group_id?: Id<"groups"> | undefined; max_attendees?: number | undefined; ... 13 more ...; end_time: number; }>'. 
+		const { id, ...fields } = args;
+		await ctx.db.patch(id, { ...fields, updated_at: Date.now() });
+	},
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/convex/seed_migration.ts:14:16
+Error: Cannot find name 'now'. 
+			status: 'active',
+			created_at: now,
+			updated_at: now,
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/convex/seed_migration.ts:15:16
+Error: Cannot find name 'now'. 
+			created_at: now,
+			updated_at: now,
+		});
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/lib/components/admin/CourseForm.svelte:24:7
+Error: Type 'Function' is not assignable to type 'EventHandler<SubmitEvent, HTMLFormElement>'.
+  Type 'Function' provides no match for the signature '(event: SubmitEvent & { currentTarget: EventTarget & HTMLFormElement; }): any'. (ts)
+
+<form onsubmit={onSubmit} class="space-y-6">
+	<div class="grid grid-cols-2 gap-6">
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/lib/components/admin/LessonForm.svelte:17:3
+Warn: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+	<div class="space-y-2">
+		<label class="text-sm font-medium" style="color: #6a6a6a;">Title</label>
+		<input
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/lib/components/admin/LessonForm.svelte:27:3
+Warn: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+	<div class="space-y-2">
+		<label class="text-sm font-medium" style="color: #6a6a6a;">Description</label>
+		<textarea
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/lib/components/admin/LessonForm.svelte:37:4
+Warn: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+		<div class="space-y-2">
+			<label class="text-sm font-medium" style="color: #6a6a6a;">Content Type</label>
+			<select
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/lib/components/admin/LessonForm.svelte:51:4
+Warn: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+		<div class="space-y-2">
+			<label class="text-sm font-medium" style="color: #6a6a6a;">Duration (min)</label>
+			<input
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/lib/components/admin/LessonForm.svelte:62:3
+Warn: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+	<div class="space-y-2">
+		<label class="text-sm font-medium" style="color: #6a6a6a;">Content (Markdown)</label>
+		<textarea
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/lib/components/admin/LessonForm.svelte:71:3
+Warn: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+	<div class="space-y-2">
+		<label class="text-sm font-medium" style="color: #6a6a6a;">Agent Instructions</label>
+		<textarea
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/lib/components/admin/LessonForm.svelte:15:7
+Error: Type 'Function' is not assignable to type 'EventHandler<SubmitEvent, HTMLFormElement>'.
+  Type 'Function' provides no match for the signature '(event: SubmitEvent & { currentTarget: EventTarget & HTMLFormElement; }): any'. (ts)
+
+<form onsubmit={onSubmit} class="space-y-4">
+	<div class="space-y-2">
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/lib/components/admin/LessonForm.svelte:83:4
+Error: Type 'Function' is not assignable to type 'MouseEventHandler<HTMLButtonElement>'.
+  Type 'Function' provides no match for the signature '(event: MouseEvent & { currentTarget: EventTarget & HTMLButtonElement; }): any'. (ts)
+			type="button"
+			onclick={onCancel}
+			class="px-4 py-2 text-sm transition-colors" style="color: #888888;"
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/lib/components/admin/ModuleTree.svelte:48:4
+Error: Type 'Function' is not assignable to type 'MouseEventHandler<HTMLButtonElement>'.
+  Type 'Function' provides no match for the signature '(event: MouseEvent & { currentTarget: EventTarget & HTMLButtonElement; }): any'. (ts)
+		<button
+			onclick={onAddModule}
+			class="text-sm font-medium transition-colors" style="color: #1a6b7a;"
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/lib/components/admin/SimulationStudio.svelte:21:11
+Error: Type 'Function' is not assignable to type 'MouseEventHandler<HTMLButtonElement>'.
+  Type 'Function' provides no match for the signature '(event: MouseEvent & { currentTarget: EventTarget & HTMLButtonElement; }): any'. (ts)
+		<h4 class="text-sm font-semibold" style="color: #6a6a6a;">Scenarios</h4>
+		<button onclick={onCreate}
+			class="text-sm font-medium" style="color: #1a6b7a;"
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/lib/components/community/CommunityFeed.svelte:72:12
+Error: 'post.tags' is possibly 'undefined'. (ts)
+						</div>
+						{#if post.tags.length > 0}
+							<div class="flex gap-2 mt-2">
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/lib/components/kg/NodeCard.svelte:20:13
+Error: Cannot find name 'scale'. (ts)
+	style="border-color: {getNodeColor(node.type)}40;"
+	transition:scale={{ start: 0.9, duration: 200 }}
+>
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/lib/components/kg/NodeCard.svelte:30:11
+Error: Type 'Function' is not assignable to type 'MouseEventHandler<HTMLButtonElement>'.
+  Type 'Function' provides no match for the signature '(event: MouseEvent & { currentTarget: EventTarget & HTMLButtonElement; }): any'. (ts)
+		</div>
+		<button onclick={onClose} class="transition-colors text-sm" style="color: #888888;">
+			✕
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/lib/components/kg/KnowledgeGraph3D.svelte:20:10
+Error: Argument of type '() => Promise<(() => void) | undefined>' is not assignable to parameter of type '() => (() => any) | Promise<undefined> | undefined'.
+  Type 'Promise<(() => void) | undefined>' is not assignable to type '(() => any) | Promise<undefined> | undefined'.
+    Type 'Promise<(() => void) | undefined>' is not assignable to type 'Promise<undefined>'.
+      Type '(() => void) | undefined' is not assignable to type 'undefined'.
+        Type '() => void' is not assignable to type 'undefined'. (ts)
+
+	onMount(async () => {
+		if (!browser) return;
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/lib/components/kg/KnowledgeGraph3D.svelte:26:19
+Error: Value of type 'IForceGraph3D<NodeObject, LinkObject<NodeObject>>' is not callable. Did you mean to include 'new'? (ts)
+
+		graphInstance = ForceGraph()(container)
+			.width(width)
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/lib/components/student/AgentWidget.svelte:103:4
+Error: Expected 2-4 arguments, but got 5. (ts)
+			undefined,
+			abortController.signal
+		);
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/routes/+layout.svelte:25:58
+Error: Type 'true' is not assignable to type '"" | "anonymous" | "use-credentials" | null | undefined'. (ts)
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/routes/admin/badges/+page.svelte:29:101
+Error: Property 'required_badges' does not exist on type '{ _id: Id<"certification_tracks">; _creationTime: number; icon_url?: string | undefined; elective_courses?: Id<"courses">[] | undefined; capstone_lesson_id?: Id<"lessons"> | undefined; ... 9 more ...; is_published: boolean; }'. (ts)
+					<h3 class="font-medium text-sm">{t.title}</h3>
+					<p class="text-xs mt-1" style="color: #6a6a6a;">{t.required_courses?.length || 0} courses · {t.required_badges?.length || 0} badges</p>
+				</div>
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/routes/admin/badges/+page.svelte:40:36
+Error: Property 'icon' does not exist on type '{ _id: Id<"badges">; _creationTime: number; course_id?: Id<"courses"> | undefined; certification_track_id?: Id<"certification_tracks"> | undefined; icon_url?: string | undefined; ... 6 more ...; criteria: any; }'. (ts)
+				<div class="ink-card p-4 text-center">
+					<div class="text-2xl mb-1">{b.icon || '🏅'}</div>
+					<h3 class="font-medium text-sm">{b.name}</h3>
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/routes/admin/events/[id]/+page.svelte:95:4
+Warn: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+		<div class="space-y-1.5">
+			<label class="text-xs" style="color: #6a6a6a;">Title</label>
+			<input type="text" bind:value={title} required
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/routes/admin/events/[id]/+page.svelte:103:4
+Warn: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+		<div class="space-y-1.5">
+			<label class="text-xs" style="color: #6a6a6a;">Description</label>
+			<textarea bind:value={description} rows={4}
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/routes/admin/events/[id]/+page.svelte:112:5
+Warn: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+			<div class="space-y-1.5">
+				<label class="text-xs" style="color: #6a6a6a;">Type</label>
+				<select bind:value={type}
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/routes/admin/events/[id]/+page.svelte:127:5
+Warn: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+			<div class="space-y-1.5">
+				<label class="text-xs" style="color: #6a6a6a;">Start Date</label>
+				<input type="date" bind:value={startDate}
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/routes/admin/events/[id]/+page.svelte:134:5
+Warn: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+			<div class="space-y-1.5">
+				<label class="text-xs" style="color: #6a6a6a;">Start Time</label>
+				<input type="time" bind:value={startTime}
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/routes/admin/events/[id]/+page.svelte:143:5
+Warn: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+			<div class="space-y-1.5">
+				<label class="text-xs" style="color: #6a6a6a;">End Date</label>
+				<input type="date" bind:value={endDate}
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/routes/admin/events/[id]/+page.svelte:150:5
+Warn: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+			<div class="space-y-1.5">
+				<label class="text-xs" style="color: #6a6a6a;">End Time</label>
+				<input type="time" bind:value={endTime}
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/routes/admin/events/new/+page.svelte:68:4
+Warn: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+		<div class="space-y-1.5">
+			<label class="text-xs" style="color: #6a6a6a;">Title</label>
+			<input type="text" bind:value={title} required
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/routes/admin/events/new/+page.svelte:76:4
+Warn: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+		<div class="space-y-1.5">
+			<label class="text-xs" style="color: #6a6a6a;">Description</label>
+			<textarea bind:value={description} rows={4}
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/routes/admin/events/new/+page.svelte:85:5
+Warn: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+			<div class="space-y-1.5">
+				<label class="text-xs" style="color: #6a6a6a;">Type</label>
+				<select bind:value={type}
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/routes/admin/events/new/+page.svelte:97:5
+Warn: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+			<div class="space-y-1.5">
+				<label class="text-xs" style="color: #6a6a6a;">Max Attendees</label>
+				<input type="number" bind:value={max_attendees}
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/routes/admin/events/new/+page.svelte:107:5
+Warn: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+			<div class="space-y-1.5">
+				<label class="text-xs" style="color: #6a6a6a;">Start Date</label>
+				<input type="date" bind:value={startDate} required
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/routes/admin/events/new/+page.svelte:114:5
+Warn: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+			<div class="space-y-1.5">
+				<label class="text-xs" style="color: #6a6a6a;">Start Time</label>
+				<input type="time" bind:value={startTime} required
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/routes/admin/events/new/+page.svelte:124:5
+Warn: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+			<div class="space-y-1.5">
+				<label class="text-xs" style="color: #6a6a6a;">End Date</label>
+				<input type="date" bind:value={endDate} required
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/routes/admin/events/new/+page.svelte:131:5
+Warn: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+			<div class="space-y-1.5">
+				<label class="text-xs" style="color: #6a6a6a;">End Time</label>
+				<input type="time" bind:value={endTime} required
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/routes/admin/events/new/+page.svelte:140:4
+Warn: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+		<div class="space-y-1.5">
+			<label class="text-xs" style="color: #6a6a6a;">Meeting URL (optional)</label>
+			<input type="url" bind:value={meeting_url}
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/routes/admin/events/new/+page.svelte:150:5
+Warn: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+			<div class="space-y-1.5">
+				<label class="text-xs" style="color: #6a6a6a;">Price (cents, optional)</label>
+				<input type="number" bind:value={price_cents}
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/routes/admin/events/new/+page.svelte:157:5
+Warn: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+			<div class="space-y-1.5">
+				<label class="text-xs" style="color: #6a6a6a;">Max Subscriptions</label>
+				<input type="number" bind:value={max_subscriptions}
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/routes/admin/organizations/+page.svelte:30:52
+Error: Property 'industry' does not exist on type '{ _id: Id<"organizations">; _creationTime: number; description?: string | undefined; domain?: string | undefined; logo_url?: string | undefined; website?: string | undefined; name: string; ... 4 more ...; slug: string; }'. (ts)
+						<td class="p-3 font-medium">{org.name}</td>
+						<td class="p-3" style="color: #6a6a6a;">{org.industry || '—'}</td>
+						<td class="p-3">
+
+/home/glitcher/Desktop/Schoolia/platform/pwa/src/routes/profile/+page.svelte:194:7
+Warn: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+					<div class="space-y-1.5">
+						<label class="text-xs" style="color: #6a6a6a;">Notifications</label>
+						<div class="flex gap-4 pt-1">
+
+====================================
+svelte-check found 31 errors and 25 warnings in 20 files

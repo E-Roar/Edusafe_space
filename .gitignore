@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Environment files (never commit secrets)
+.env
+.env.local
+.env.vercel
+.env.*.local
+
+# Vercel
+.vercel
+
+# Build output
+.svelte-kit/
+build/
+dist/
+
+# OS / Editor
+.DS_Store
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
